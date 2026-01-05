@@ -1,0 +1,35 @@
+# --- Security & Private Keys ---
+# This hides your OpenAI API keys and other secrets from the public
+.env
+
+# --- Database & User Privacy ---
+# This prevents your personal login (anise/hello) from being uploaded
+user_data.json
+user_data.json.bak
+
+# --- Python System Files ---
+# These are temporary files Python creates when it runs (don't need these on Git)
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# --- Virtual Environments ---
+# This hides the folder where your libraries are installed (people use requirements.txt instead)
+venv/
+env/
+ENV/
+
+# --- Audio/Temp Files ---
+# These are the temporary voice files created by gTTS during runtime
+temp_audio_*.mp3
+
+# --- Captured Data ---
+# This prevents your test photos from being uploaded to your public repo
+static/captured_image.jpg
+captured_image.jpg
+
+# --- Operating System Files ---
+# Junk files created by Windows/Mac that aren't part of your code
+.DS_Store
+Thumbs.db

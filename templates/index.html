@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SightSpeak System</title>
+
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://use.fontawesome.com/releases/v5.7.2/css/all.css" rel="stylesheet">
+
+    <style>
+
+body {
+    background: linear-gradient(to right, #fab8c2, #fadfde, #ba80d1);
+    font-family: 'Calibri', sans-serif;
+    overflow-x: hidden;
+    position: relative;
+}
+ 
+        .bubble {
+            position: absolute;
+            bottom: -50px;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            animation: floatBubble 10s infinite ease-in-out;
+        }
+
+        @keyframes floatBubble {
+            0% {
+                transform: translateY(0);
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-100vh);
+                opacity: 0;
+            }
+        }
+
+        .bubble:nth-child(1) { left: 10%; animation-duration: 6s; }
+        .bubble:nth-child(2) { left: 30%; animation-duration: 8s; width: 60px; height: 60px; }
+        .bubble:nth-child(3) { left: 50%; animation-duration: 5s; width: 20px; height: 20px; }
+        .bubble:nth-child(4) { left: 70%; animation-duration: 7s; }
+        .bubble:nth-child(5) { left: 90%; animation-duration: 9s; width: 50px; height: 50px; }
+        
+        .container {
+            margin-top: 80px;
+            z-index: 2;
+            position: relative;
+        }
+
+        .card {
+            border-radius: 12px;
+            box-shadow: 0px 6px 12px rgba(0, 0, 0, 0.15);
+            background-color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .card-title {
+            font-size: 26px;
+            font-weight: bold;
+            color: #673AB7;
+        }
+
+        .text-muted {
+            font-size: 14px;
+        }
+
+        #startBtn {
+            padding: 12px;
+            font-size: 18px;
+            font-weight: bold;
+            background: #8259c9;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.3s;
+            width: 80%;
+            margin: 20px auto;
+        }
+
+        #startBtn:hover {
+            background: #5E35B1;
+        }
+
+        #logBox {
+            width: 100%;
+            height: 250px;
+            overflow-y: auto;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            padding: 10px;
+            text-align: left;
+            background: #f9f9f9;
+        }
+
+        .log-item {
+            display: flex;
+            align-items: center;
+            padding: 8px;
+            border-bottom: 1px solid #ddd;
+            font-size: 14px;
+        }
+
+        .log-item i {
+            color: #673AB7;
+            margin-right: 10px;
+        }
+
+        .log-item span {
+            flex-grow: 1;
+        }
+
+        /* Captured Image Section */
+        #capturedImage {
+            width: 100%;
+            max-width: 300px;
+            border-radius: 10px;
+            margin-top: 10px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+
+    <div class="container">
+        <div class="col-lg-8 mx-auto"> 
+            <div class="card">
+                <h4 class="card-title">SightSpeak System</h4>
+                <p class="text-muted">Sight Assistant for Visually Impaired Individuals</p>
+
+                <button id="startBtn">Start System</button>
+
+                <div id="capturedImage"></div>
+
+                <div id="logBox"></div>
+
+                
+            </div>
+        </div>
+    </div>
+
+    <script>
+
+        document.getElementById('startBtn').onclick = function() {
+            fetch('/start-system', { method: 'POST' })
+                .then(response => response.json())
+                .then(data => {
+                    console.log(data.message);
+                    startStreamingLogs(); 
+                    document.getElementById('startBtn').style.display = 'none';  
+                });
+        };
+
+        function startStreamingLogs() {
+            const eventSource = new EventSource('/stream');
+            eventSource.onmessage = function(event) {
+                const logBox = document.getElementById('logBox');
+                const logItem = document.createElement('div');
+                logItem.classList.add('log-item');
+
+                const icon = document.createElement('i');
+                icon.classList.add('fa', 'fa-check-circle');
+
+                const logText = document.createElement('span');
+                logText.textContent = event.data;
+
+                logItem.appendChild(icon);
+                logItem.appendChild(logText);
+                logBox.appendChild(logItem);
+
+                logBox.scrollTop = logBox.scrollHeight;
+            };
+        }
+
+    </script>
+
+</body>
+</html>
